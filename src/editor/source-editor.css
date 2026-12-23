@@ -1,0 +1,71 @@
+.editor-panel {
+  width: 100%;
+  background: var(--panel);
+  border-right: 1px solid var(--border);
+}
+
+.editor-header {
+  min-height: 52px;
+  padding-inline: 20px 12px;
+  border-bottom: 1px solid var(--border);
+  background: var(--strip);
+}
+.editor-header h2 { font-size: 13px; color: var(--text); font-weight: 500; }
+.editor-header button { padding-inline: 8px; font-size: 12px; }
+.editor-header .mobile-preview { display: none; }
+.editor-status {
+  min-height: 44px;
+  padding-inline: 20px;
+  border-top: 1px solid var(--border);
+  font-size: 12px;
+  color: var(--muted);
+}
+.editor-status [role='status'] { display: flex; align-items: center; gap: 8px; color: var(--subtle); }
+.editor-status [role='status']::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--success);
+}
+.editor-status [data-invalid='true']::before { background: var(--error); }
+.editor-status span:last-child { font: 11px var(--editor-font); }
+.error-panel {
+  font-size: 13px;
+  padding: 12px 20px;
+  background: var(--strip);
+  color: var(--error);
+  overflow-wrap: anywhere;
+}
+.error-panel p { font-size: 12px; color: var(--subtle); padding-top: 4px; }
+
+.code-area .cm-editor { height: 100%; outline: none; color: var(--text); }
+.code-area .cm-scroller {
+  overflow: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border) transparent;
+  font: 13px/1.9 var(--editor-font);
+  letter-spacing: -0.1px;
+}
+.code-area .cm-content { caret-color: var(--text); padding: 16px 12px 16px 0; }
+.code-area .cm-line { padding-inline: 12px 0; }
+.code-area .cm-line::selection, .code-area .cm-line ::selection { background: var(--selection); }
+.code-area .cm-gutters {
+  background: var(--panel);
+  color: var(--muted);
+  border: none;
+  font-size: 12px;
+  line-height: inherit;
+}
+.code-area .cm-lineNumbers .cm-gutterElement { padding-inline: 16px 8px; min-width: 40px; }
+.code-area .cm-activeLine, .code-area .cm-activeLineGutter { background: transparent; }
+.code-area .cm-focused .cm-activeLine, .code-area .cm-focused .cm-activeLineGutter {
+  background: var(--strip);
+}
+.code-area .cm-focused .cm-activeLineGutter { color: var(--accent); }
+.code-area .cm-placeholder { color: var(--muted); }
+.code-area .cm-focused { box-shadow: inset 2px 0 0 var(--accent); }
+@media (max-width: 840px) {
+  .editor-header .mobile-preview { display: inline-flex; color: var(--accent); }
+  .editor-panel { border-right: none; }
+}
